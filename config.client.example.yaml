@@ -1,0 +1,18 @@
+mode: client
+
+client:
+  server_address: 127.0.0.1:7443
+
+security:
+  # Must match server
+  psk_hex: 00112233445566778899aabbccddeeff00112233445566778899aabbccddeeff
+
+tunnel:
+  device_name: tun1
+  mtu: 1400
+
+session:
+  max_idle: 10m
+
+observability:
+  listen: :9091

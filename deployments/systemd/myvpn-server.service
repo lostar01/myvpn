@@ -1,0 +1,42 @@
+[Unit]
+Description=myvpn server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/opt/myvpn
+Environment=MYVPN_CONFIG=/etc/myvpn/config.yaml
+Environment=TUN_DEV=tun0
+Environment=TUN_CIDR=10.66.0.1/24
+Environment=WAN_IF=eth0
+ExecStart=/opt/myvpn/bin/myvpn-server
+ExecStartPost=/opt/myvpn/scripts/server-up.sh
+ExecStopPost=/opt/myvpn/scripts/server-down.sh
+Restart=on-failure
+RestartSec=2s
+NoNewPrivileges=true
+LimitNOFILE=65535
+
+# Hardening
+CapabilityBoundingSet=CAP_NET_ADMIN CAP_NET_BIND_SERVICE CAP_NET_RAW
+AmbientCapabilities=CAP_NET_ADMIN CAP_NET_BIND_SERVICE CAP_NET_RAW
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+ProtectKernelTunables=false
+ProtectKernelModules=true
+ProtectControlGroups=true
+ProtectClock=true
+RestrictSUIDSGID=true
+LockPersonality=true
+MemoryDenyWriteExecute=true
+RestrictNamespaces=true
+RestrictRealtime=true
+SystemCallArchitectures=native
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK
+ReadWritePaths=/run /var/run /tmp
+
+[Install]
+WantedBy=multi-user.target

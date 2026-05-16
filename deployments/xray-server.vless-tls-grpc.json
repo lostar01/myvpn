@@ -1,0 +1,42 @@
+{
+  "log": {
+    "loglevel": "warning"
+  },
+  "inbounds": [
+    {
+      "port": 443,
+      "protocol": "vless",
+      "settings": {
+        "clients": [
+          {
+            "id": "00000000-0000-0000-0000-000000000001",
+            "email": "client-1"
+          }
+        ],
+        "decryption": "none"
+      },
+      "streamSettings": {
+        "network": "grpc",
+        "security": "tls",
+        "tlsSettings": {
+          "serverName": "vpn.example.com",
+          "certificates": [
+            {
+              "certificateFile": "/etc/ssl/myvpn/fullchain.pem",
+              "keyFile": "/etc/ssl/myvpn/privkey.pem"
+            }
+          ]
+        },
+        "grpcSettings": {
+          "serviceName": "vpn-grpc"
+        }
+      }
+    }
+  ],
+  "outbounds": [
+    {
+      "protocol": "freedom",
+      "settings": {}
+    }
+  ]
+}

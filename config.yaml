@@ -1,0 +1,37 @@
+mode: server
+
+backend:
+  listen: 127.0.0.1:7443
+
+proxy:
+  trusted_proxies:
+    - 127.0.0.1/32
+    - ::1/128
+
+security:
+  # 32-byte key in hex; generate with: openssl rand -hex 32
+  psk_hex: 00112233445566778899aabbccddeeff00112233445566778899aabbccddeeff
+
+tunnel:
+  device_name: tun0
+  mtu: 1400
+
+session:
+  max_idle: 10m
+
+observability:
+  listen: :9090
+
+admin:
+  enabled: true
+  listen: :9091
+  username: admin
+  # sha256 of admin123 for demo; replace in production
+  password_hash: 240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9
+  session_ttl: 8h
+  csrf_key: 4d9e03c2a5f6c1b7e8d9a0f11223344556677889900aabbccddeeff001122334
+  allowed_cidrs:
+    - 127.0.0.1/32
+    - ::1/128
+  allow_public_healthz: true
+  systemd_service_name: myvpn-server
